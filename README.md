@@ -2,6 +2,6 @@
 
 **AI trainer at luyennoi** | 3 years of experience | IELTS 7.5
 
-I teach people, train AI and write code. I want to join a team in tech or education that is building better ways to learn.
+I teach people, train AI and write code. I am currently working at luyennoi.com
 
 **My website:** https://phamminhnhat.netlify.app
