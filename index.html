@@ -65,9 +65,15 @@ section{padding:52px 0}
 .skills svg{margin:0;flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+.lang{position:fixed;top:16px;right:16px;z-index:10;display:flex;padding:3px;border-radius:24px;background:#fff;border:2px solid var(--blue);box-shadow:0 2px 10px #10243e26}
+.lang button{font:inherit;font-weight:700;min-width:44px;height:40px;border:0;border-radius:20px;background:none;color:var(--blue);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:640px){.lang{position:absolute;top:12px}.hero{padding-top:84px}}
 </style>
 </head>
 <body>
+<div class="lang" role="group" aria-label="Language / Ngôn ngữ"><button type="button" id="lang-vi" lang="vi" aria-label="Tiếng Việt">VI</button><button type="button" id="lang-en" lang="en" aria-label="English">EN</button></div>
 <header><div class="wrap hero">
 <h1>Phạm Minh Nhật</h1>
 <p class="role"><strong>AI trainer</strong> at luyennoi, with 3 years of experience</p>
@@ -323,6 +329,106 @@ for(let n=0;n<64;n++){
   bar.style.setProperty('--d',(-n*.13).toFixed(2)+'s');
   document.getElementById('wave').append(bar);
 }
+</script>
+<script>
+// LANGUAGE TOGGLE. Each line is 'English text': 'Vietnamese text'.
+// If you change an English sentence in the page above, change it here too, or it stays in English.
+const VI={
+  // Browser tab and search description
+  'AI trainer, IELTS teacher and coder with 3 years of experience, looking for a role in tech or education.':'AI trainer, giáo viên IELTS và lập trình viên với 3 năm kinh nghiệm, đang tìm cơ hội trong ngành công nghệ hoặc giáo dục.',
+  // Top
+  'at luyennoi, with 3 years of experience':'tại luyennoi, 3 năm kinh nghiệm',
+  'I teach people, train AI and write code. I want to join a team in tech or education that is building better ways to learn.':'Tôi dạy học, huấn luyện AI và viết code. Tôi muốn gia nhập một đội ngũ công nghệ hoặc giáo dục đang tạo ra những cách học tốt hơn.',
+  'Contact me':'Liên hệ',
+  // Four buttons
+  'Vision':'Tầm nhìn','Education':'Giáo dục','AI philosophy':'Triết lý AI','Tech skills':'Kỹ năng công nghệ','More about me':'Thêm về tôi',
+  // Vision
+  'Feedback for every learner':'Phản hồi cho mọi người học',
+  'I want AI to give learners more practice, and give teachers more time for people.':'Tôi muốn AI giúp người học luyện tập nhiều hơn, và giúp giáo viên có thêm thời gian cho con người.',
+  'A robot listens to a voice, then gives feedback':'Robot lắng nghe giọng nói rồi đưa ra phản hồi',
+  'How people learn':'Con người học như thế nào',
+  'Learning loop: try, get feedback, try again, and repeat':'Vòng lặp học tập: thử, nhận phản hồi, thử lại và lặp lại',
+  'Try':'Thử','Feedback':'Phản hồi','Try again':'Thử lại',
+  'Feedback is often the slowest step. AI can help.':'Phản hồi thường là bước chậm nhất. AI có thể giúp.',
+  'What I want to build towards':'Điều tôi muốn hướng tới',
+  'Learners feel heard':'Người học được lắng nghe',
+  'Feedback responds to what they said, not to a template.':'Phản hồi dựa trên điều họ nói, không theo khuôn mẫu.',
+  'Practice any time':'Luyện tập mọi lúc',
+  'Nobody waits a week to find out what went wrong.':'Không ai phải chờ cả tuần để biết mình sai ở đâu.',
+  'Teachers get time back':'Giáo viên có thêm thời gian',
+  'Less repetitive marking, more real conversation.':'Bớt chấm bài lặp lại, thêm những cuộc trò chuyện thật.',
+  // Education
+  'I learn the way I teach':'Tôi học theo cách tôi dạy',
+  'Break it into steps, practise, get feedback, repeat.':'Chia nhỏ từng bước, luyện tập, nhận phản hồi, lặp lại.',
+  'A small robot hops up four steps and earns a graduation cap':'Robot nhỏ nhảy lên bốn bậc thang và nhận mũ tốt nghiệp',
+  'How I make a hard exam climbable':'Cách tôi giúp chinh phục một kỳ thi khó',
+  'Find the gap':'Tìm lỗ hổng','Learn one skill':'Học một kỹ năng','Practise it':'Luyện tập','Fix it with feedback':'Sửa nhờ phản hồi',
+  'What teaching taught me':'Nghề dạy đã dạy tôi điều gì',
+  'Be specific':'Nói cụ thể','“Good job” helps nobody improve.':'Lời khen “Làm tốt lắm” không giúp ai tiến bộ.',
+  'Listen first':'Lắng nghe trước','A mistake shows how someone is thinking.':'Một lỗi sai cho thấy người học đang nghĩ gì.',
+  'One fix at a time':'Sửa từng lỗi một','Small wins keep people going.':'Những thành công nhỏ giúp người học đi tiếp.',
+  // AI philosophy
+  'AI should help people think':'AI nên giúp con người suy nghĩ',
+  'A good AI is honest, clear and useful. The person stays in charge.':'Một AI tốt thì trung thực, rõ ràng và hữu ích. Con người vẫn là người quyết định.',
+  'A floating robot turns a question into an idea':'Robot bay lơ lửng biến câu hỏi thành ý tưởng',
+  'Who does what':'Ai làm việc gì',
+  'AI is good for':'AI làm tốt','Endless practice':'Luyện tập không giới hạn','Fast first feedback':'Phản hồi ban đầu nhanh','Spotting patterns':'Nhận ra quy luật',
+  'People are needed for':'Cần con người','Care and trust':'Sự quan tâm và tin tưởng','Final judgement':'Quyết định cuối cùng','Knowing what matters':'Hiểu điều gì quan trọng',
+  'An AI that sounds right is not the same as an AI that is right.':'AI nghe có vẻ đúng không có nghĩa là AI đúng.',
+  'What I hold a model to':'Tiêu chuẩn tôi đặt ra cho một mô hình',
+  'Honest':'Trung thực','It says when it is not sure.':'Biết nói khi không chắc chắn.',
+  'Clear':'Rõ ràng','A learner can act on the answer.':'Người học có thể áp dụng ngay câu trả lời.',
+  'Checked':'Được kiểm chứng','People test it against a written standard.':'Con người kiểm tra theo tiêu chuẩn bằng văn bản.',
+  'Helpful, not a shortcut':'Hỗ trợ, không làm thay','It guides the learner before it gives the answer.':'Gợi ý cho người học trước khi đưa ra đáp án.',
+  // Tech skills
+  'I test AI, then make it better':'Tôi kiểm tra AI, rồi giúp nó tốt hơn',
+  'I set the standard, judge the answer, and build tools people can try.':'Tôi đặt tiêu chuẩn, đánh giá câu trả lời và tạo công cụ để mọi người dùng thử.',
+  'A robot types code until the test passes':'Robot gõ code cho đến khi vượt qua bài kiểm tra',
+  'What I can do':'Tôi có thể làm gì',
+  'Evaluate AI':'Đánh giá AI','Write clear standards and score answers against them.':'Viết tiêu chuẩn rõ ràng và chấm câu trả lời theo đó.',
+  'Improve answers':'Cải thiện câu trả lời','Explain the mistake and write what good looks like.':'Giải thích lỗi sai và viết ra câu trả lời tốt.',
+  'Build with code':'Xây dựng bằng code','Turn an idea into a page people can open and use.':'Biến ý tưởng thành trang web mọi người có thể mở và dùng.',
+  'How I judge an answer':'Cách tôi đánh giá một câu trả lời','A made-up example.':'Ví dụ minh hoạ.',
+  'Is “I have went there” correct?':'Câu “I have went there” có đúng không?',
+  'Yes, it is correct.':'Có, câu này đúng.','It uses the present perfect.':'Câu dùng thì hiện tại hoàn thành.',
+  'Right:':'Đúng:','it names the tense the learner was aiming for.':'nêu được thì mà người học muốn dùng.',
+  'Wrong:':'Sai:','“went” is the past simple. After “have”, use “gone” or “been”.':'“went” là quá khứ đơn. Sau “have” phải dùng “gone” hoặc “been”.',
+  'Better:':'Tốt hơn:','“Not quite. Say ‘I have been there’ if you visited and came back.”':'“Chưa đúng. Hãy nói ‘I have been there’ nếu bạn đã đến đó và quay về.”',
+  'Set the standard. Test. Explain. Improve.':'Đặt tiêu chuẩn. Kiểm tra. Giải thích. Cải thiện.',
+  // Lower sections
+  'My vision':'Tầm nhìn của tôi','Every learner deserves someone who listens.':'Mỗi người học đều xứng đáng được lắng nghe.',
+  'People learn by trying, getting honest feedback and trying again. A teacher’s time is limited. I want to help build AI that gives every learner more practice and better feedback, and gives teachers more time for the people in front of them.':'Con người học bằng cách thử, nhận phản hồi trung thực rồi thử lại. Thời gian của giáo viên thì có hạn. Tôi muốn góp phần xây dựng AI giúp mọi người học được luyện tập nhiều hơn, nhận phản hồi tốt hơn, và giúp giáo viên có thêm thời gian cho học viên trước mặt mình.',
+  'What I do':'Tôi làm gì',
+  'AI training':'Huấn luyện AI','I judge what a model gets right, spot what it gets wrong, and show it what good looks like.':'Tôi đánh giá điều mô hình làm đúng, tìm ra chỗ sai và cho nó thấy thế nào là tốt.',
+  'IELTS teaching':'Dạy IELTS','I break a hard exam into clear steps and give feedback learners can act on.':'Tôi chia một kỳ thi khó thành các bước rõ ràng và đưa ra phản hồi người học áp dụng được ngay.',
+  'Coding':'Lập trình','I turn an idea into something people can open, try and improve.':'Tôi biến ý tưởng thành sản phẩm mọi người có thể mở, dùng thử và cải thiện.',
+  'How I can help your team':'Tôi có thể giúp gì cho đội ngũ của bạn',
+  'In tech':'Trong công nghệ','I make AI more useful to real people. I set clear standards, test the answers against them, and explain exactly what needs to change.':'Tôi giúp AI hữu ích hơn với người dùng thật. Tôi đặt tiêu chuẩn rõ ràng, kiểm tra câu trả lời theo đó và giải thích chính xác điều cần thay đổi.',
+  'In education':'Trong giáo dục','I connect teaching and technology. I can teach the lesson, build the tool that supports it, and help teachers use AI with confidence.':'Tôi kết nối việc dạy học với công nghệ. Tôi có thể đứng lớp, tạo công cụ hỗ trợ bài học và giúp giáo viên tự tin dùng AI.',
+  'Experience and results':'Kinh nghiệm và kết quả','years of experience':'năm kinh nghiệm','IELTS band score':'điểm IELTS','7.5 out of 9':'7.5 trên 9',
+  'Let’s talk':'Cùng trò chuyện','Email me':'Gửi email','See my CV':'Xem CV'
+};
+(()=>{
+  // Remember every English text once, so the page can switch back and forth.
+  const items=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode()){
+    const n=walk.currentNode,en=n.data,key=en.trim();
+    if(Object.hasOwn(VI,key)) items.push([en,en.replace(key,()=>VI[key]),t=>n.data=t]);
+  }
+  for(const [sel,attr] of [['main [aria-label]','aria-label'],['meta[content]','content']])
+    for(const e of document.querySelectorAll(sel)){const en=e.getAttribute(attr);if(Object.hasOwn(VI,en)) items.push([en,VI[en],t=>e.setAttribute(attr,t)])}
+  const buttons={vi:document.getElementById('lang-vi'),en:document.getElementById('lang-en')};
+  const use=lang=>{
+    for(const [en,vi,put] of items) put(lang==='vi'?vi:en);
+    document.documentElement.lang=lang;
+    for(const l in buttons) buttons[l].setAttribute('aria-pressed',l===lang);
+  };
+  for(const l in buttons) buttons[l].addEventListener('click',()=>{use(l);try{localStorage.setItem('lang',l)}catch{}});
+  // English first, unless the link ends in ?lang=vi or the visitor chose Vietnamese before.
+  let first=new URLSearchParams(location.search).get('lang');
+  if(!buttons[first]) try{first=localStorage.getItem('lang')}catch{}
+  use(first==='vi'?'vi':'en');
+})();
 </script>
 </body>
 </html>
