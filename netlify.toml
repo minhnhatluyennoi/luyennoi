@@ -1,0 +1,5 @@
+# Auto deploy: every push to the production branch (main) goes live on
+# https://phamminhnhat.netlify.app
+# Plain HTML, so there is no build command. Netlify serves the files in this folder.
+[build]
+  publish = "."
