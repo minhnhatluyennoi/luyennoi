@@ -227,6 +227,10 @@ mark{color:var(--dark);border-radius:5px;padding:1px 4px;box-decoration-break:cl
 .loop{display:grid;gap:8px}.loop p{padding:12px 16px;border-radius:14px;background:var(--pane)}.loop .wait{background:var(--y);color:var(--dark);font-weight:600}
 .test{display:grid;gap:6px;margin-top:14px}.test div{display:grid;grid-template-columns:1fr auto 3em;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;line-height:1.35}.test em{font-style:normal;text-align:right}
 .sw:disabled{opacity:.55;cursor:default}
+[tabindex="-1"]:focus{outline:none}
+/* Netlify's free plan adds a badge at the bottom right: keep the buttons above it. */
+.badge #foot{padding-bottom:80px}
+@media(max-width:1239px){.badge .bar{padding-bottom:68px}.badge .stage{padding-bottom:210px}}
 dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px;width:min(440px,calc(100% - 32px))}dialog::backdrop{background:#1a1446b3}dialog h2{font-size:27px;margin-bottom:6px}dialog .eg{margin:10px 0 18px;padding:12px 16px;border-radius:14px;background:var(--y);color:var(--dark)}
 </style>
 <div class="lh band" id="lh"><div class="in"><div class="r"><h1 id="lt"></h1><a href="#san-choi">Thoát</a></div><div class="dots" id="dots" role="img"></div></div></div>
@@ -651,6 +655,7 @@ $('dC').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 let sure=0;$('reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Bấm lần nữa để xoá tiến độ';setTimeout(()=>{sure=0;$('reset').textContent='Học lại từ đầu'},4000);return}sure=0;S={v:1,done:{},st:{},l:{},who:'office'};save();e.target.textContent='Học lại từ đầu';home();top0()};
 addEventListener('hashchange',route);
+const badge=()=>document.body.classList.toggle('badge',!!$('nl-badge-frame')),badgeWatch=new MutationObserver(badge);badgeWatch.observe(document.body,{childList:true});badge();
 
 const start=d=>{let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.v===1)S={...S,...o};if(!P[S.who])S.who='office';if(d?.q)$('q').value=d.q;
  $('words').innerHTML=['prompt','api','token','rag','agent','server','bug','phish','github'].map(k=>`<button type="button" data-term="${k}">${G.find(g=>g[0]===k)[1]}</button>`).join('');route()};
